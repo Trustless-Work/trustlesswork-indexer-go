@@ -218,17 +218,19 @@ inconsistent values, and logs the effective config with credentials redacted.
 ### Escrow identity: approved WASM hashes
 
 A contract is recognised as a Trustless Work escrow because its WASM **code hash**
-is in this set — one hash per published contract version. The four current versions
-(single-release and multi-release, v1 and v2; same code hashes on testnet and
-mainnet):
+is in this set — one hash per published contract version (single-release and
+multi-release, v1 and v2; same code hashes on testnet and mainnet). The current
+set, superseded v2 builds included:
 
 ```bash
-ESCROW_APPROVED_WASM_HASHES=38c42f5476192aabe5ae14aa773231a6e08c013ce4683aa387f2dc9e69376474,1bbce13523346de574214b8c6cc829a71a409d524e9a3435427da1c935885c04,0136f8fcc6e65dfe4aa3f8abe8dc386e5ec6ed503a123ee6275461ad2d9bd8df,3d9241655390f03c80536a2ef29dc350fb6c50f4d29dec380c366ab7ec24263c
+ESCROW_APPROVED_WASM_HASHES=38c42f5476192aabe5ae14aa773231a6e08c013ce4683aa387f2dc9e69376474,1bbce13523346de574214b8c6cc829a71a409d524e9a3435427da1c935885c04,0136f8fcc6e65dfe4aa3f8abe8dc386e5ec6ed503a123ee6275461ad2d9bd8df,3d9241655390f03c80536a2ef29dc350fb6c50f4d29dec380c366ab7ec24263c,20acea4875ad1fa39b538e922f2561b5df7685cafe871958e87693e6d259b9c3,e0cfb835862c4bef48e4f308b08d2a4b2fcd163a4ceb6c6e692b9afa604a65bf
 ```
 
 A contract whose hash is **not** in this set is invisible: zero envelopes, zero
 logs. When Trustless Work publishes a new contract version, add its hash here and
-restart — no code change, no redeploy of anything else.
+restart — no code change, no redeploy of anything else. Keep the superseded
+hashes in the set: escrows created under them stay on-chain and must remain
+tracked.
 
 ### ⚠️ First-boot and state-loss semantics
 
@@ -255,7 +257,7 @@ NETWORK_PASSPHRASE=Public Global Stellar Network ; September 2015
 INDEXER_GET_LEDGERS_LIMIT=10
 SINK_TYPE=rabbitmq
 RABBITMQ_URL=amqps://user:pass@your-broker:5671/
-ESCROW_APPROVED_WASM_HASHES=<the four hashes above>
+ESCROW_APPROVED_WASM_HASHES=<the hashes above>
 LOG_FORMAT=json
 ```
 
