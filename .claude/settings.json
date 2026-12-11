@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR\"/.claude/skills/context-sync/scripts/context-sync.sh check-session",
+            "command": "d=\"$CLAUDE_PROJECT_DIR/.claude/skills/context-sync/scripts\"; [ -f \"$d/context-sync.sh\" ] || d=\"$(git rev-parse --show-toplevel 2>/dev/null)/.claude/skills/context-sync/scripts\"; [ -f \"$d/context-sync.sh\" ] && exec sh \"$d/context-sync.sh\" check-session; exit 0",
             "timeout": 20
           }
         ]
@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR\"/.claude/skills/context-sync/scripts/context-sync.sh check-prompt",
+            "command": "d=\"$CLAUDE_PROJECT_DIR/.claude/skills/context-sync/scripts\"; [ -f \"$d/context-sync.sh\" ] || d=\"$(git rev-parse --show-toplevel 2>/dev/null)/.claude/skills/context-sync/scripts\"; [ -f \"$d/context-sync.sh\" ] && exec sh \"$d/context-sync.sh\" check-prompt; exit 0",
             "timeout": 20
           }
         ]
@@ -52,7 +52,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR\"/.claude/skills/context-sync/scripts/context-sync.sh check-bash",
+            "command": "d=\"$CLAUDE_PROJECT_DIR/.claude/skills/context-sync/scripts\"; [ -f \"$d/context-sync.sh\" ] || d=\"$(git rev-parse --show-toplevel 2>/dev/null)/.claude/skills/context-sync/scripts\"; [ -f \"$d/context-sync.sh\" ] && exec sh \"$d/context-sync.sh\" check-bash; exit 0",
             "timeout": 20
           }
         ]
@@ -63,7 +63,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR\"/.claude/skills/context-sync/scripts/context-sync.sh check-stop",
+            "command": "d=\"$CLAUDE_PROJECT_DIR/.claude/skills/context-sync/scripts\"; [ -f \"$d/context-sync.sh\" ] || d=\"$(git rev-parse --show-toplevel 2>/dev/null)/.claude/skills/context-sync/scripts\"; [ -f \"$d/context-sync.sh\" ] && exec sh \"$d/context-sync.sh\" check-stop; exit 0",
             "timeout": 10
           }
         ]

@@ -94,7 +94,9 @@ the company context repo, so it always states the current truth of the Indexer.
   to reconcile, recorded with its reason, or the user telling you to skip that one.
 - Hooks in `.claude/settings.json` enforce it for Claude Code (session start, prompts
   that mention a merge, after `gh pr merge`/`git pull`, and before the turn ends).
-  Agents without hooks follow this section all the same.
+  They load only when the session's project is this repo or one of its worktrees; a
+  session rooted in a parent folder needs them in that folder's settings (see the
+  skill). Agents without hooks follow this section all the same.
 
 ## Workflow
 

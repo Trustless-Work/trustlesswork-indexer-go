@@ -8,7 +8,7 @@
 # Hook modes (read the hook JSON on stdin):
 #   check-session   SessionStart      fetch, print a notice when pending
 #   check-prompt    UserPromptSubmit  fetch when the prompt talks about a merge
-#   check-bash      PostToolUse/Bash  after gh pr merge / git pull|fetch|merge
+#   check-bash      PostToolUse/Bash  after gh pr merge / git [-C dir] pull|fetch|merge
 #   check-stop      Stop              refuse to stop while pending
 # Manual modes (run by the context-sync skill):
 #   status
@@ -39,14 +39,14 @@ json_field() { # json_field <json> <dotted.path>
 
 input=""
 case "$mode" in
-  check-*)
-    input=$(cat)
-    cwd=$(json_field "$input" cwd)
-    [ -n "$cwd" ] && [ -d "$cwd" ] && cd "$cwd"
-    ;;
+  check-*) input=$(cat) ;;
 esac
 
 # --- repo identity -----------------------------------------------------------
+# Always check the repo this script lives in, not the session's directory: a hook
+# can run from a parent folder that only adds this repo as a directory, or from a
+# Claude Desktop scratch workspace.
+cd "$SELF_DIR/../../../.." || exit 0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
 url=$(git remote get-url origin 2>/dev/null) || exit 0
 slug=$(printf '%s' "$url" | sed -E 's#^(git@|ssh://git@|https://)([^/:]+)[/:]##; s#\.git$##')
@@ -123,7 +123,7 @@ case "$mode" in
 
   check-bash)
     cmd=$(json_field "$input" tool_input.command)
-    printf '%s' "$cmd" | grep -Eq 'gh pr merge|git (pull|fetch|merge|remote update)' || exit 0
+    printf '%s' "$cmd" | grep -Eq 'gh pr merge|git( +-C +("[^"]*"|[^ "]+))* +(pull|fetch|merge|remote update)' || exit 0
     # The skill's own bookkeeping must not re-trigger the notice.
     printf '%s' "$cmd" | grep -q 'context-sync.sh' && exit 0
     printf '%s' "$cmd" | grep -q 'gh pr merge' && fetch
