@@ -24,6 +24,10 @@ see `docs/event-schema.md`.
   names core-api's consumer-side provenance labels).
 
 ### Changed
+- Approved WASM hash set (docker-compose default and README) extended with
+  the new single-release v2 (`20acea48…`) and multi-release v2 (`e0cfb835…`)
+  contract builds deployed on testnet 2026-12-08; superseded hashes stay in
+  the set so existing escrows remain tracked.
 - README rewritten as a self-contained operator guide for running your
   own Indexer: architecture diagram, Docker quick start, full
   configuration reference (every variable, including the ones
