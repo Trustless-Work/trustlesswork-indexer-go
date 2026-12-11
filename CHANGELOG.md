@@ -11,8 +11,9 @@ see `docs/event-schema.md`.
 ## [Unreleased]
 
 ### Added
-- `LICENSE` file at the repository root: GNU AGPL-3.0 notice with additional
-  attribution and network-use terms under section 7.
+- `LICENSE` file at the repository root: GNU AGPL-3.0 notice, copyright
+  Trustless Work, with additional attribution and network-use terms under
+  section 7.
 - Envelope schema 1.3 (additive): a new fact type `withdrawal` for every
   SAC/SEP-41 `transfer` whose `from` is a registered escrow, routed as
   `stellar.<network>.escrow.withdrawal.token_transfer` with message id
