@@ -163,3 +163,21 @@ gaps or contradictions.
 If something blocks the sync (no network, no push access, context clone in a state you
 cannot safely use), do not mark anything. Say what blocked it; the range stays pending
 and the next session picks it up.
+
+## Hooks outside this repo
+
+The hooks in `.claude/settings.json` load only when the session's project is this repo
+or one of its worktrees. They find the script through `$CLAUDE_PROJECT_DIR` or, when
+that points elsewhere (a Claude Desktop scratch workspace), through the git top level
+of the session's directory. A session rooted in a parent folder that only adds this
+repo as a directory loads none of them. To keep the check there, add the same four
+hooks to that folder's `.claude/settings.local.json`, calling the script by its
+absolute path:
+
+```bash
+sh /path/to/trustlesswork-indexer-go/.claude/skills/context-sync/scripts/context-sync.sh check-stop
+```
+
+with `check-session` for `SessionStart`, `check-prompt` for `UserPromptSubmit` and
+`check-bash` for `PostToolUse` (matcher `Bash`). The script always checks the repo it
+lives in, whatever the session's directory.
